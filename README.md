@@ -80,3 +80,7 @@ npm run build      # type check and production build
 | `src/screens`, `src/ui` | What you see |
 
 `music`, `engine`, `progress` (apart from `store.ts`) and the detectors in `audio` do not use the browser, so they can be tested without a guitar.
+
+## Licence
+
+[MIT](LICENSE)

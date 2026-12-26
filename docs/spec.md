@@ -13,8 +13,8 @@ It listens through a microphone or audio interface, shows where each finger goes
 
 ### Who it is for
 
-- First, its owner: a beginner with acoustic and electric guitars
-- Later, possibly other beginners, if it turns out well
+- Beginners who want smoother moves between frets and chords
+- Players of acoustic or electric guitar
 
 ### What success looks like
 
@@ -64,8 +64,6 @@ One installable web app, usable offline.
 
 - Layouts must respect the phone's safe areas, as the camera cut-out covers one side in landscape.
 - If iPad audio is not good enough in the browser, the fallback is a small native iOS app that handles audio capture and reuses the rest of the code.
-
-**Test equipment:** MacBook Pro, iPad Pro, iPhone Pro, a Fender USB interface (model to confirm), and a BEAM Mini.
 
 ## 4. Mode 1: fret movement
 
@@ -270,7 +268,7 @@ The biggest unknown. WebKit's bug tracker has reports from 2021 to April 2026 of
 - [WebKit bug 211192](https://bugs.webkit.org/show_bug.cgi?id=211192)
 - [WebKit bug 311639](https://bugs.webkit.org/show_bug.cgi?id=311639), closed as being handled outside WebKit
 
-The BEAM Mini is known to work with Yousician on iOS, which is a native app. That suggests the native fallback is workable, but does not show that Safari will work.
+An interface that works in a native iOS app may still not work in Safari.
 
 **Quick check, no code needed:**
 
@@ -305,7 +303,7 @@ Keeping the audio source separate is what makes the native fallback cheap. Keepi
 
 ## 11. What comes next
 
-1. **Try it with real guitars** on the MacBook, then the iPad and iPhone, with each input. Tune the detection and the scoring numbers.
+1. **Try it with real guitars** on a laptop, then a tablet and phone, with a microphone and a USB interface. Tune the detection and the scoring numbers.
 2. **Decide on iPad audio:** keep the browser, or add the native app for audio.
 3. **Tab view.**
 4. **Fret Runner**, once note detection is trusted.
@@ -314,8 +312,7 @@ The separate audio test page was dropped. The Sound screen does that job: it sho
 
 ## 12. Open questions
 
-- Does USB audio work in Safari with the BEAM Mini, and with the Fender interface?
-- Which Fender interface is it?
+- Which USB interfaces work in Safari on iPad and iPhone?
 - Will it be served from GitHub Pages, the container, or both? Pages gives the iPad and iPhone the https address they need. The README covers each option.
 - Is a microphone near an acoustic guitar or amp accurate enough for chords on the iPad?
 - Is "Fretshift" the final name?

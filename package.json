@@ -30,5 +30,6 @@
     "workbox-build": {
       "glob": "^15.0.15"
     }
-  }
+  },
+  "license": "MIT"
 }
