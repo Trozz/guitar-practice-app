@@ -290,7 +290,7 @@ The BEAM Mini is known to work with Yousician on iOS, which is a native app. Tha
 
 ## 10. Technical outline
 
-TypeScript, React and Vite, with Web Audio for sound and the browser's local storage for progress. There is no server side. A container serves the files.
+TypeScript, React and Vite, with Web Audio for sound and the browser's local storage for progress. There is no server side. The files can be served by a container or by GitHub Pages.
 
 | Part | Job |
 |---|---|
@@ -316,6 +316,6 @@ The separate audio test page was dropped. The Sound screen does that job: it sho
 
 - Does USB audio work in Safari with the BEAM Mini, and with the Fender interface?
 - Which Fender interface is it?
-- How will the container get an https address for the iPad and iPhone? The README lists three ways.
+- Will it be served from GitHub Pages, the container, or both? Pages gives the iPad and iPhone the https address they need. The README covers each option.
 - Is a microphone near an acoustic guitar or amp accurate enough for chords on the iPad?
 - Is "Fretshift" the final name?

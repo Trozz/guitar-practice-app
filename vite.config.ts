@@ -3,6 +3,8 @@ import { defineConfig } from 'vitest/config'
 import { VitePWA } from 'vite-plugin-pwa'
 
 export default defineConfig({
+  // Relative paths let the same build run at a domain root or in a sub-folder, as on GitHub Pages.
+  base: './',
   plugins: [
     react(),
     VitePWA({

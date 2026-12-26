@@ -43,6 +43,15 @@ docker compose cp fretshift:/data/caddy/pki/authorities/local/root.crt fretshift
 
 Keep the address the same once you start using the app. Progress is stored in the browser per address. The Progress screen can save and load a copy.
 
+## Run it on GitHub Pages
+
+Pages serves the app over https, so the microphone works on every device with no certificates to set up.
+
+1. In the repository, open **Settings > Pages** and set the source to **GitHub Actions**. For a private repository this needs a paid GitHub plan.
+2. Open **Actions > Publish to GitHub Pages** and choose **Run workflow**. The workflow must be on the `main` branch first.
+
+After that, every push to `main` publishes a new version. The site itself is public, even when the repository is private. Progress stays in each visitor's own browser.
+
 ## First use
 
 1. Open **Sound**, turn on the input and check that the bar moves when you play.
