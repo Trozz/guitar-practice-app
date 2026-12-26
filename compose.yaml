@@ -1,0 +1,16 @@
+services:
+  fretshift:
+    build: .
+    image: fretshift
+    restart: unless-stopped
+    environment:
+      SITE_ADDRESS: ${SITE_ADDRESS:-:80}
+      SITE_TLS: ${SITE_TLS:-}
+    ports:
+      - "${HTTP_PORT:-8080}:80"
+      - "${HTTPS_PORT:-8443}:443"
+    volumes:
+      - caddy_data:/data
+
+volumes:
+  caddy_data:
