@@ -47,8 +47,8 @@ Keep the address the same once you start using the app. Progress is stored in th
 
 Pages serves the app over https, so the microphone works on every device with no certificates to set up.
 
-1. In the repository, open **Settings > Pages** and set the source to **GitHub Actions**. For a private repository this needs a paid GitHub plan.
-2. Open **Actions > Publish to GitHub Pages** and choose **Run workflow**. The workflow must be on the `main` branch first.
+1. In the repository, open **Settings > Pages** and set the source to **GitHub Actions**. On a free GitHub plan the repository must be public.
+2. Open **Actions > Test and publish** and choose **Run workflow** on `main`.
 
 After that, every push to `main` publishes a new version. The site itself is public, even when the repository is private. Progress stays in each visitor's own browser.
 
