@@ -258,7 +258,7 @@ Tested with recordings of single acoustic and electric guitar notes, mixed into 
 | Chord changes, with old strings still ringing | 336 of 336 accepted. The old chord was never mistaken for the new one |
 | Strums with one string dead | 177 of 192 accepted. 27 of 1,344 checks accepted a wrong chord |
 | Single notes, frets 0 to 5, five sound conditions | None missed. A few heard an octave or more out, which the drills allow for |
-| Timing of single notes | Within about 11 ms |
+| Timing of single notes | 90% fall within about 11 ms of the true start |
 | Metronome clicks | Not mistaken for playing |
 
 ## 9. Risks
