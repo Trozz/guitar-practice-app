@@ -1,6 +1,6 @@
-# Guitar practice app: specification
+# Fretshift: specification
 
-**Status:** draft for review. No app code exists yet.
+**Status:** version 1 is built, apart from the tab view. Not yet tried with a live guitar or on an iPad. "Fretshift" is a working name.
 **Last updated:** 26 December 2026
 
 ## 1. Summary
@@ -41,6 +41,7 @@ It listens through a microphone or audio interface, shows where each finger goes
 
 ### Later
 
+- Scrolling tab view
 - Fret Runner, an arcade-style game built on the fret shift drill
 - Note hunt ("Find C on the A string", against the clock)
 - Seventh chords, then barre chords
@@ -81,6 +82,8 @@ The finger matters: one finger sliding from fret 1 to fret 5 is a different skil
 | 3 | One string, longer shifts (such as 1 to 5) |
 | 4 | Shifts that also cross to a neighbouring string |
 | 5 | Mixed sequences across all strings, with fret numbers hidden |
+
+A level is passed with a clean round at 70 BPM. The player can also set up their own move: any string, any two frets from 1 to 12, and any fingers.
 
 ## 5. Mode 2: chords
 
@@ -131,14 +134,16 @@ A chord can have more than one fingering. The app picks the one that suits the m
 | 4 | Three and four chord loops |
 | 5 | Loops with faster changes and diagrams hidden until needed |
 
+A level is passed at 20 changes a minute on every pair. Every level is open from the start. The app marks which one is up next, but does not lock the others.
+
 ## 6. Display
 
 ### Conventions
 
-These follow what beginners' guitar apps already use, so there is nothing to relearn. Artwork, colours and style are our own.
+These follow what beginners' guitar apps already use, so there is nothing to relearn. Artwork and style are our own.
 
 - Neck drawn horizontally, nut on the left, high E string at the top. Mirrored for left-handed players.
-- **Colour and letter show the finger.** I, M, R or L appears on the dot, so colour is never the only clue.
+- **Colour and letter show the finger.** I, M, R or L appears on the dot, so colour is never the only clue. The colours run yellow, purple, blue, orange from index to little finger, in the same order as Yousician, so using both apps is not confusing.
 - **Numbers always mean frets.** Finger numbers are not used anywhere.
 - O marks an open string and X a string not to play.
 - A small hand key stays on screen.
@@ -170,9 +175,9 @@ E  x ||-------|-------|-------|
 
 - **Neck view:** main view for both modes
 - **Chord view:** current chord large, next chord beside it
-- **Tab view:** optional scrolling tab
+- **Tab view:** optional scrolling tab, not built yet
 
-All three are drawn from the same data as SVG, not from image files.
+All are drawn from the same data as SVG, not from image files.
 
 ## 7. Speed, scoring and progress
 
@@ -182,7 +187,7 @@ All numbers here are starting points, to be tuned through real practice.
 
 - Set in BPM. Chord drills start at 50 BPM with one change every four beats.
 - **Manual:** the player sets it.
-- **Adaptive:** up 4 BPM after two clean rounds in a row, down 6 BPM after a round under 60% correct.
+- **Adaptive:** up 4 BPM after two clean rounds in a row, down 6 BPM after a round under 60% correct. A clean round has at least 90% right and 60% on time.
 - **Wait for me:** no beat. The drill moves on when the right note or chord is heard.
 
 ### Results
@@ -244,6 +249,18 @@ Chords that share two of their three notes are the hardest to tell apart, such a
 
 For noisy rooms or refused permission. The app keeps the beat and the player marks each round as clean, messy or wrong. These results are stored separately from measured ones.
 
+### Measured so far
+
+Tested with recordings of single acoustic and electric guitar notes, mixed into strums and melodies. This is not the same as a live guitar in a room, so expect to tune it.
+
+| Test | Result |
+|---|---|
+| Chord changes, with old strings still ringing | 336 of 336 accepted. The old chord was never mistaken for the new one |
+| Strums with one string dead | 177 of 192 accepted. 27 of 1,344 checks accepted a wrong chord |
+| Single notes, frets 0 to 5, five sound conditions | None missed. A few heard an octave or more out, which the drills allow for |
+| Timing of single notes | Within about 11 ms |
+| Metronome clicks | Not mistaken for playing |
+
 ## 9. Risks
 
 ### USB audio on iPad and iPhone
@@ -273,7 +290,7 @@ The BEAM Mini is known to work with Yousician on iOS, which is a native app. Tha
 
 ## 10. Technical outline
 
-Proposed, not final: TypeScript, React and Vite, with Web Audio for sound and IndexedDB for storage. No server.
+TypeScript, React and Vite, with Web Audio for sound and the browser's local storage for progress. There is no server side. A container serves the files.
 
 | Part | Job |
 |---|---|
@@ -286,21 +303,19 @@ Proposed, not final: TypeScript, React and Vite, with Web Audio for sound and In
 
 Keeping the audio source separate is what makes the native fallback cheap. Keeping the drill engine separate means it can be tested without a guitar.
 
-## 11. Build order
+## 11. What comes next
 
-1. **Audio test page.** Shows the inputs, level, detected note and a basic chord check. Tried on each device with each input.
-   - Done when single notes from open to fret 5 are recognised reliably on the MacBook, and we know what the iPad and iPhone can do.
-2. **Tuner and fret shift drill**, including neck view and calibration.
-3. **Chords:** library, one-minute changes, progression loop.
-4. **Progress and practice:** tracking, adaptive speed, guided session, export.
-5. **Fret Runner.**
+1. **Try it with real guitars** on the MacBook, then the iPad and iPhone, with each input. Tune the detection and the scoring numbers.
+2. **Decide on iPad audio:** keep the browser, or add the native app for audio.
+3. **Tab view.**
+4. **Fret Runner**, once note detection is trusted.
 
-The audio test page needs a secure (HTTPS) address to use the microphone on the iPad and iPhone, so hosting must be chosen by then.
+The separate audio test page was dropped. The Sound screen does that job: it shows the input, level, and the note or chord heard.
 
 ## 12. Open questions
 
 - Does USB audio work in Safari with the BEAM Mini, and with the Fender interface?
 - Which Fender interface is it?
-- Where will the app be hosted?
+- How will the container get an https address for the iPad and iPhone? The README lists three ways.
 - Is a microphone near an acoustic guitar or amp accurate enough for chords on the iPad?
-- What is the app called?
+- Is "Fretshift" the final name?

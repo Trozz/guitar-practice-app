@@ -64,7 +64,7 @@ export function planSession(p: Progress, random = Math.random): SessionStep[] {
   const withBest = Object.keys(p.bests)
     .map((k) => k.split('+') as Pair)
     .filter((pair) => pairKey(...pair) !== pairKey(...slowest) && pairKey(...pair) !== pairKey(...second))
-  const again = withBest.length ? withBest[Math.floor(random() * withBest.length)] : slowest
+  const again = withBest.length ? withBest[Math.floor(random() * withBest.length)] : (pairs[2] ?? slowest)
   return [
     { kind: 'tune' },
     { kind: 'fret', level: suggestedFretLevel(p), minutes: 3 },
